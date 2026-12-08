@@ -1,0 +1,230 @@
+#include <stdio.h>
+
+typedef struct
+{
+    int x;
+    int y;
+} Ponto;
+
+typedef struct
+{
+    Ponto inicio;
+    Ponto destino;
+} Rota;
+
+int distancia(Rota r)
+{
+    int dx, dy;
+
+    dx = r.destino.x - r.inicio.x;
+    dy = r.destino.y - r.inicio.y;
+
+    if (dx < 0)
+    {
+        dx = -dx;
+    }
+    if (dy < 0)
+    {
+        dy = -dy;
+    }
+
+    return dx + dy;
+}
+
+int main()
+{
+    Rota a, b;
+
+    scanf("%d %d %d %d", &a.inicio.x, &a.inicio.y, &a.destino.x, &a.destino.y);
+    scanf("%d %d %d %d", &b.inicio.x, &b.inicio.y, &b.destino.x, &b.destino.y);
+
+    if (a.destino.x == b.inicio.x && a.destino.y == b.inicio.y)
+    {
+        printf("Distancia total: %d\n", distancia(a) + distancia(b));
+    }
+    else
+    {
+        printf("Rotas desconectadas\n");
+    }
+
+    return 0;
+}
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct
+{
+    int codigo;
+    int melhorTempo;
+    int atualizacoes;
+} Corredor;
+
+int main()
+{
+    int n, q, i, j, codigo, tempo, achou;
+    Corredor *corredores;
+
+    scanf("%d", &n);
+
+    corredores = (Corredor *)malloc(n * sizeof(Corredor));
+    if (corredores == NULL)
+    {
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d %d", &corredores[i].codigo, &corredores[i].melhorTempo);
+        corredores[i].atualizacoes = 0;
+    }
+
+    scanf("%d", &q);
+
+    for (i = 0; i < q; i++)
+    {
+        scanf("%d %d", &codigo, &tempo);
+
+        achou = 0;
+        j = 0;
+        while (j < n && achou == 0)
+        {
+            if (corredores[j].codigo == codigo)
+            {
+                achou = 1;
+                if (tempo < corredores[j].melhorTempo)
+                {
+                    corredores[j].melhorTempo = tempo;
+                    corredores[j].atualizacoes++;
+                }
+            }
+            j++;
+        }
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d %d %d\n", corredores[i].codigo, corredores[i].melhorTempo, corredores[i].atualizacoes);
+    }
+
+    free(corredores);
+
+    return 0;
+}
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct
+{
+    int minima;
+    int maxima;
+} Estacao;
+
+int main()
+{
+    int n, m, i, j, soma, contagem;
+    double media;
+    Estacao **mat;
+
+    scanf("%d %d", &n, &m);
+
+    mat = (Estacao **)malloc(n * sizeof(Estacao *));
+    if (mat == NULL)
+    {
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        mat[i] = (Estacao *)malloc(m * sizeof(Estacao));
+        for (j = 0; j < m; j++)
+        {
+            scanf("%d %d", &mat[i][j].minima, &mat[i][j].maxima);
+        }
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        soma = 0;
+        for (j = 0; j < m; j++)
+        {
+            soma += mat[i][j].minima + mat[i][j].maxima;
+        }
+
+        media = (double)soma / (2.0 * m);
+
+        contagem = 0;
+        for (j = 0; j < m; j++)
+        {
+            if (mat[i][j].minima <= media && media <= mat[i][j].maxima)
+            {
+                contagem++;
+            }
+        }
+
+        printf("Linha %d: %.2f %d\n", i, media, contagem);
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        free(mat[i]);
+    }
+    free(mat);
+
+    return 0;
+}
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct
+{
+    int codigo;
+    int peso;
+    int energia;
+} Kit;
+
+int main()
+{
+    int n, p, e, i, j, total;
+    Kit *kits;
+
+    scanf("%d %d %d", &n, &p, &e);
+
+    kits = (Kit *)malloc(n * sizeof(Kit));
+    if (kits == NULL)
+    {
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d %d %d", &kits[i].codigo, &kits[i].peso, &kits[i].energia);
+    }
+
+    total = 0;
+    printf("Duplas:\n");
+
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = i + 1; j < n; j++)
+        {
+            if (kits[i].peso + kits[j].peso <= p &&
+                kits[i].energia + kits[j].energia >= e)
+            {
+                printf("{%d, %d}\n", kits[i].codigo, kits[j].codigo);
+                total++;
+            }
+        }
+    }
+
+    printf("Combinacoes: %d\n", total);
+
+    free(kits);
+
+    return 0;
+}
